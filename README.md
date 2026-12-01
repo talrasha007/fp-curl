@@ -1,6 +1,6 @@
 # fp-curl
 
-一个最小的 Go 命令行工具，尽量兼容常见 `curl` 用法，并新增 `--fp` 参数，取值为curl, chrome, rand。
+一个最小的 Go 命令行工具，尽量兼容常见 `curl` 用法，并新增 `--fp` 参数，支持 `curl`、`chrome`、`chrome152`、`rand` 等指纹。
 
 当前支持的常用参数：
 
@@ -43,7 +43,7 @@ go build -o fp-curl.exe .
 ## 示例
 
 ```powershell
-.\fp-curl.exe --fp demo https://example.com
+.\fp-curl.exe --fp chrome152 https://example.com
 .\fp-curl.exe --fp demo -X POST -H "Content-Type: application/json" -d "{\"name\":\"codex\"}" https://example.com
 .\fp-curl.exe -I https://example.com
 .\fp-curl.exe --resolve 192.0.2.10 https://example.com

@@ -372,6 +372,35 @@ func TestBuildCycleTLSOptionsChromeFingerprint(t *testing.T) {
 	}
 }
 
+func TestBuildCycleTLSOptionsChrome152Fingerprint(t *testing.T) {
+	t.Parallel()
+
+	fpValue, args, err := extractFPArgs([]string{"--fp", "chrome152", "https://example.com"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	spec, err := parseCurlArgs(args)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	options := buildCycleTLSOptions(spec, fpValue)
+	const wantJA3 = "771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,51-43-13-17613-27-45-65281-16-18-10-0-23-35-11-65037-51764-5,4588-29-23-24,0"
+	if options.Ja3 != wantJA3 {
+		t.Errorf("Ja3 = %q, want %q", options.Ja3, wantJA3)
+	}
+	const wantSignatures = "0904,0905,0906,0403,0804,0401,0503,0805,0501,0806,0601"
+	if options.SignatureAlgorithms != wantSignatures {
+		t.Errorf("SignatureAlgorithms = %q, want %q", options.SignatureAlgorithms, wantSignatures)
+	}
+	if !options.ShuffleExtensions {
+		t.Error("ShuffleExtensions = false, want true")
+	}
+	if options.ForceTLS12 {
+		t.Error("ForceTLS12 = true, want false")
+	}
+}
+
 func TestFingerprintProfilesIncludesKnownProfiles(t *testing.T) {
 	t.Parallel()
 
